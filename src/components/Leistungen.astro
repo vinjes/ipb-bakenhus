@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Mini3D from './Mini3D.astro';
 import { leistungen } from '../data/site';
 ---
 <section id="leistungen" class="section" aria-labelledby="leistungen-titel">
@@ -7,9 +7,9 @@ import { leistungen } from '../data/site';
     <div class="kopf reveal">
       <div>
         <p class="eyebrow">Leistungen</p>
-        <h2 id="leistungen-titel" class="h2">Vom ersten Strich bis zur Förderung</h2>
+        <h2 id="leistungen-titel" class="h2">Alles aus einer Hand, Schritt für Schritt</h2>
       </div>
-      <p class="lead">Fünf Schritte, ein Ansprechpartner. Sie müssen nicht zwischen Planer, Statiker und Energieberater vermitteln.</p>
+      <p class="lead">Planer, Statiker und Energieberater müssen Sie nicht selbst zusammenbringen. Das ist bei uns ein Büro.</p>
     </div>
     <ol class="liste">
       {leistungen.map((l, i) => (
@@ -21,8 +21,9 @@ import { leistungen } from '../data/site';
           <div class="text">
             <p class="claim">{l.claim}</p>
             {l.text.map((t) => <p>{t}</p>)}
+            <a href="#assistent" class="leistung-fragen" data-ask-leistung={l.titel}>Frage dazu stellen</a>
           </div>
-          <Image src={l.bild} alt="" widths={[360, 720]} sizes="(max-width: 860px) 100vw, 25vw" class="bild" />
+          <Mini3D typ={l.id} />
         </li>
       ))}
     </ol>
@@ -41,8 +42,18 @@ import { leistungen } from '../data/site';
   .eintrag h3 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.1; }
   .claim { font-size: 1.35rem; line-height: 1.4; }
   .text p:not(.claim) { color: var(--muted); }
-  .text p:last-child { margin-bottom: 0; }
-  .bild { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .text p:last-of-type { margin-bottom: 16px; }
+  .leistung-fragen {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line);
+    transition: text-decoration-color 0.15s, color 0.15s;
+  }
+  .leistung-fragen:hover { color: var(--accent-ink); text-decoration-color: var(--accent-ink); }
   @media (max-width: 960px) {
     .eintrag { grid-template-columns: 1fr 1fr; }
     .titel { grid-column: 1 / -1; }
@@ -50,6 +61,6 @@ import { leistungen } from '../data/site';
   @media (max-width: 640px) {
     .kopf { grid-template-columns: 1fr; }
     .eintrag { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
-    .bild { grid-row: 2; aspect-ratio: 16 / 9; }
+    .eintrag :global(.mini) { grid-row: 2; }
   }
 </style>

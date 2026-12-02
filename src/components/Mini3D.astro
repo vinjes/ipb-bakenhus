@@ -1,0 +1,161 @@
+---
+// Kleines 3D-Modell je Leistung, aus CSS-Flächen (Box.astro), Bühne 400×300 px.
+// --mp (0..1): Weg des Modells durchs Fenster, von unten herein bis oben hinaus (Skript unten).
+// Das Modell dreht sich dabei leicht und baut sich zwischen 0.15 und 0.55 auf (--a).
+import Box from './Box.astro';
+interface Props { typ: string; class?: string }
+const { typ, class: cls } = Astro.props;
+const blaetter = [0, 1, 2, 3];
+---
+<div class:list={['mini', `mini--${typ}`, cls]} data-mini data-kamera aria-hidden="true">
+  <div class="stage">
+    <div class="f boden"></div>
+    <div class="f schatten"></div>
+
+    {(typ === 'visualisierung' || typ === 'energie') && (
+      <Fragment>
+        <Box x={130} y={220} z={55} w={140} h={90} d={110} class="haus">
+          <svg viewBox="0 0 140 90" class="fassade">
+            <defs><pattern id="latten-m" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="6" height="8" fill="#a8774b" /><rect x="4.5" width="1.5" height="8" fill="#8c603a" /></pattern></defs>
+            <rect width="140" height="22" fill="url(#latten-m)" />
+            <rect x="14" y="32" width="72" height="48" fill="#c3cdd3" stroke="#22272b" />
+            <path d="M22 80 L44 32 H56 L34 80 Z" fill="#fff" opacity="0.4" />
+            <path d="M50 32 V80" stroke="#22272b" />
+            <rect x="100" y="36" width="20" height="54" fill="#2a2f33" />
+          </svg>
+        </Box>
+        <Box x={122} y={130} z={63} w={156} h={8} d={126} class="dach" />
+      </Fragment>
+    )}
+
+    {typ === 'energie' && (
+      <div class="gruppe daemmung">
+        <Box x={122} y={222} z={63} w={156} h={96} d={126} class="huelle" />
+      </div>
+    )}
+
+    {typ === 'bauplanung' && (
+      <Fragment>
+        <svg class="f plan" viewBox="0 0 140 110" width="140" height="110">
+          <rect x="3" y="3" width="134" height="104" fill="#fbf9f6" stroke="#22272b" stroke-width="6" />
+          <path d="M70 6 V66 M74 54 H134" stroke="#22272b" stroke-width="4" />
+          <path d="M70 66 A20 20 0 0 1 90 86 M104 54 A16 16 0 0 0 88 38" fill="none" stroke="#5b6268" stroke-width="1" />
+        </svg>
+        <div class="gruppe hoch">
+          <Box x={130} y={220} z={-49} w={140} h={70} d={6} class="wand" />
+          <Box x={130} y={220} z={49} w={6} h={70} d={98} class="wand" />
+          <Box x={264} y={220} z={49} w={6} h={70} d={98} class="wand" />
+          <Box x={198} y={220} z={11} w={4} h={70} d={60} class="wand" />
+          <Box x={202} y={220} z={1} w={62} h={70} d={4} class="wand" />
+        </div>
+      </Fragment>
+    )}
+
+    {typ === 'statik' && (
+      <Fragment>
+        <Box x={124} y={220} z={61} w={152} h={10} d={122} class="beton" />
+        <div class="gruppe stuetzen">
+          <Box x={130} y={210} z={-35} w={10} h={90} d={10} class="beton" />
+          <Box x={260} y={210} z={-35} w={10} h={90} d={10} class="beton" />
+          <Box x={130} y={210} z={55} w={10} h={90} d={10} class="beton" />
+          <Box x={260} y={210} z={55} w={10} h={90} d={10} class="beton" />
+        </div>
+        <div class="gruppe fallen">
+          <Box x={122} y={120} z={63} w={156} h={10} d={126} class="beton" />
+        </div>
+        <svg class="f kraefte" viewBox="0 0 400 300" width="400" height="300">
+          <g fill="none" stroke="var(--accent)" stroke-width="3">
+            <path class="kraft-linie" d="M135 120 V236 M265 120 V236" pathLength="1" />
+            <path class="kraft-ende" d="M129 228 l6 8 l6 -8 M259 228 l6 8 l6 -8" />
+          </g>
+        </svg>
+      </Fragment>
+    )}
+
+    {typ === 'bauantrag' && blaetter.map((i) => (
+      <svg class="f blatt" style={`--i:${i}`} viewBox="0 0 150 106" width="150" height="106">
+        <rect x="0.5" y="0.5" width="149" height="105" fill="#fff" stroke="#dcd7d1" />
+        <g fill="none" stroke="#22272b" stroke-width="1">
+          {i === 0 && <Fragment><path d="M18 20 L120 14 L132 86 L22 92 Z" stroke-dasharray="4 3" /><rect x="52" y="38" width="40" height="30" fill="#5b6268" stroke="none" /><path d="M24 26 v-10 m-3 4 l3 -4 l3 4" /></Fragment>}
+          {i === 1 && <Fragment><path d="M10 84 H140" /><rect x="40" y="30" width="70" height="54" /><rect x="34" y="26" width="82" height="4" fill="#22272b" /><rect x="48" y="58" width="30" height="20" /><rect x="88" y="56" width="12" height="28" fill="#22272b" /></Fragment>}
+          {i === 2 && <Fragment><path d="M10 84 H140" /><rect x="34" y="26" width="82" height="4" fill="#22272b" stroke="none" /><rect x="40" y="30" width="5" height="54" fill="#22272b" stroke="none" /><rect x="105" y="30" width="5" height="54" fill="#22272b" stroke="none" /><rect x="45" y="56" width="60" height="4" fill="#22272b" stroke="none" /></Fragment>}
+          {i === 3 && <Fragment><rect x="20" y="14" width="96" height="76" stroke-width="3" /><path d="M68 16 V54 M70 52 H114" stroke-width="2" /><path d="M68 54 A14 14 0 0 1 82 68" stroke="#5b6268" /></Fragment>}
+          <path d="M120 92 H146 M120 96 H140 M120 100 H144" stroke="#5b6268" />
+        </g>
+      </svg>
+    ))}
+  </div>
+</div>
+
+<style>
+  .mini {
+    --mp: 0;
+    --a: clamp(0, (var(--mp) - 0.15) / 0.4, 1);
+    position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+    background: var(--warm); perspective: 1200px; perspective-origin: 50% 35%;
+  }
+  .stage {
+    position: absolute; left: 0; top: 0; width: 400px; height: 300px;
+    transform-style: preserve-3d; transform-origin: 0 0;
+    transform: scale(var(--k, 1)) translate3d(200px, 158px, 0) scale(1.3)
+      rotateX(-24deg) rotateY(calc(48deg - var(--mp) * 30deg)) translate3d(-200px, -170px, 0);
+  }
+  .f { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .gruppe { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .boden { width: 320px; height: 240px; background: #ebe4da; transform: translate3d(40px, 220px, -150px) rotateX(90deg); }
+  .schatten { width: 170px; height: 130px; background: rgba(34, 39, 43, 0.14); filter: blur(8px); transform: translate3d(140px, 219.5px, -60px) rotateX(90deg); }
+
+  /* Haus wie im Statik-Abschnitt: Putz, Holzlattung, dunkle Dachkante */
+  .mini :global(.dach) { --c-front: #2a2f33; --c-side: #2a2f33; --c-top: #c9c4bd; }
+
+  /* Visualisierung: Drahtgitter füllt sich mit Material */
+  .mini--visualisierung { --fill: var(--a); --wire: calc(0.7 - 0.6 * var(--a)); }
+  .mini--visualisierung .fassade { opacity: var(--a); }
+
+  /* Energie: Dämmhülle legt sich von außen um das Haus */
+  .daemmung { transform-origin: 200px 175px; transform: scale3d(calc(1.3 - 0.3 * var(--a)), calc(1.3 - 0.3 * var(--a)), calc(1.3 - 0.3 * var(--a))); }
+  .mini :global(.huelle) { --op: calc(0.6 * var(--a)); --c-front: #e8d8ae; --c-side: #d9c796; --c-top: #efe3c2; --wire: 0.25; }
+
+  /* Bauplanung: Grundriss liegt am Boden, Wände ziehen hoch (vorn offen, damit man in die Räume sieht); Schnittkanten oben dunkel */
+  .plan { transform: translate3d(130px, 219.5px, -55px) rotateX(90deg); }
+  .hoch { transform-origin: 0 220px; transform: scaleY(calc(0.03 + 0.97 * var(--a))); }
+  .mini :global(.wand) { --c-front: #f4f0ea; --c-side: #e2dbd2; --c-top: #22272b; }
+
+  /* Statik: Stützen wachsen, Decke setzt auf, Last läuft orange in den Boden */
+  .mini--statik { --a1: clamp(0, (var(--mp) - 0.12) / 0.2, 1); --a2: clamp(0, (var(--mp) - 0.3) / 0.15, 1); --a3: clamp(0, (var(--mp) - 0.45) / 0.15, 1); }
+  .mini :global(.beton) { --c-front: #cfcac3; --c-side: #b8b2aa; --c-top: #ddd8d1; }
+  .stuetzen { transform-origin: 0 210px; transform: scaleY(calc(0.02 + 0.98 * var(--a1))); }
+  .fallen { --op: var(--a2); transform: translateY(calc((1 - var(--a2)) * -60px)); }
+  .kraefte { transform: translateZ(66px); }
+  .kraft-linie { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--a3)); }
+  .kraft-ende { opacity: clamp(0, (var(--a3) - 0.9) / 0.1, 1); }
+
+  /* Bauantrag: Plansatz liegt gestapelt und fächert auf */
+  .blatt {
+    transform-origin: 75px 53px;
+    transform: translate3d(calc(125px + (var(--i) - 1.5) * var(--a) * 18px), calc(167px - var(--i) * (1px + var(--a) * 12px)), 0)
+      rotateX(90deg) rotateZ(calc((var(--i) - 1.5) * var(--a) * -14deg));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mini { --mp: 0.6 !important; }
+  }
+</style>
+
+<script>
+  // --mp je Modell: 0 = kommt unten ins Bild, 1 = verlässt es oben
+  const minis = [...document.querySelectorAll<HTMLElement>('[data-mini]')];
+  let wartet = false;
+  function update() {
+    wartet = false;
+    for (const el of minis) {
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      el.style.setProperty('--mp', p.toFixed(3));
+    }
+  }
+  const anstossen = () => { if (!wartet) { wartet = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', anstossen, { passive: true });
+  addEventListener('resize', anstossen);
+  update();
+</script>

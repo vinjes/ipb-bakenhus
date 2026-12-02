@@ -4,6 +4,7 @@ import '../styles/global.css';
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/images/Logo_navi-1.png';
 import hero from '../assets/images/homebg2-1.png';
+import Assistent from '../components/Assistent.astro';
 import { firma, leistungen } from '../data/site';
 
 interface Props {
@@ -73,6 +74,7 @@ const jsonLd = Astro.url.pathname === '/' && {
         <nav aria-label="Hauptnavigation">
           <a href="/#leistungen">Leistungen</a>
           <a href="/#ueber-uns">Über uns</a>
+          <a href="#assistent" data-open-assistent>Fragen</a>
           <a href="/#kontakt">Kontakt</a>
           <a href={firma.telefonHref} class="tel">{firma.telefon}</a>
           <a href="/#kontakt" class="btn">Jetzt anfragen</a>
@@ -81,6 +83,7 @@ const jsonLd = Astro.url.pathname === '/' && {
             <div class="menu-panel">
               <a href="/#leistungen">Leistungen</a>
               <a href="/#ueber-uns">Über uns</a>
+              <a href="#assistent" data-open-assistent>Fragen &amp; Anfrage</a>
               <a href="/#kontakt">Kontakt</a>
               <a href={firma.telefonHref}>{firma.telefon}</a>
             </div>
@@ -110,6 +113,7 @@ const jsonLd = Astro.url.pathname === '/' && {
         </nav>
       </div>
     </footer>
+    <Assistent />
     <script>
       // Handy-Menü nach Klick auf einen Anker schließen
       document.querySelectorAll('.menu-panel a').forEach((a) =>

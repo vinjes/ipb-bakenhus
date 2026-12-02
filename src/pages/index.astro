@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 import Leistungen from '../components/Leistungen.astro';
 import Formel from '../components/Formel.astro';
 import Kontakt from '../components/Kontakt.astro';
-import Assistent from '../components/Assistent.astro';
 import hero from '../assets/images/homebg2-1.png';
 import jens from '../assets/images/DSC_0010.jpg';
 import unterschrift from '../assets/images/unterschrift-1.png';
@@ -15,8 +14,8 @@ import ee from '../assets/images/EE_EnergieeffizienzExperten_Logo_M.jpg';
     <Image src={hero} alt="3D-Visualisierung eines Wohnhauses mit Holzfassade am Wasser in der Abenddämmerung" widths={[800, 1280, 1795]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-bild" />
     <div class="wrap hero-text">
       <h1 class="reveal">Hauskonzepte<br />zum Wohlfühlen.</h1>
-      <p class="reveal" style="--d:150ms">Vom Entwurf bis zur Planung. Lebendig, funktionell und individuell, alles aus einer Hand.</p>
-      <a href="#kontakt" class="btn reveal" style="--d:300ms">Jetzt anfragen</a>
+      <p class="reveal" style="--d:150ms">Entwurf, Statik, Bauantrag, Förderung. Ein Ansprechpartner, der Ihr Haus von der ersten Skizze an kennt.</p>
+      <a href="#kontakt" class="btn reveal" style="--d:300ms">Projekt besprechen</a>
     </div>
   </section>
 
@@ -25,8 +24,8 @@ import ee from '../assets/images/EE_EnergieeffizienzExperten_Logo_M.jpg';
       <Image src={jens} alt="Jens Bakenhus sitzt mit einer Tasse Kaffee im Büro" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 45vw" class="person-bild reveal" />
       <div class="reveal" style="--d:120ms">
         <p class="eyebrow">Über uns</p>
-        <h2 id="ueber-titel" class="h2">Ein Ansprechpartner für Ihr ganzes Haus</h2>
-        <p class="lead">Bauplanung, Antrag, Statik, Visualisierung, Förderung und Beratung: Bei uns bekommen Sie alles aus einer Hand. Sie sprechen von Anfang bis Ende mit derselben Person.</p>
+        <h2 id="ueber-titel" class="h2">Ein Name, eine Nummer, ein Haus</h2>
+        <p class="lead">Wer baut, hat schnell viele Ansprechpartner. Bei uns ist es einer. Was beim Entwurf besprochen wurde, ist beim Bauantrag noch bekannt. Sie müssen nichts zweimal erklären.</p>
         <Image src={unterschrift} alt="Unterschrift Jens Bakenhus" width={220} class="unterschrift" />
         <p class="name">Jens Bakenhus, Geschäftsführer</p>
         <ul class="titel" aria-label="Qualifikationen">
@@ -45,7 +44,6 @@ import ee from '../assets/images/EE_EnergieeffizienzExperten_Logo_M.jpg';
   <Leistungen />
   <div class="section--warm"><Formel /></div>
   <Kontakt />
-  <Assistent />
 </Base>
 
 <style>

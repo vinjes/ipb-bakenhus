@@ -12,110 +12,104 @@ const leistungenOptionen = [
 ];
 const beispielfragen = [
   'Welche Leistungen bietet IPB an?',
-  'Was beinhaltet die Statik & Tragwerksplanung?',
-  'Wie hilft die Energieberatung bei KfW & BAFA?',
+  'Was beinhaltet Statik & Tragwerksplanung?',
+  'Energieberatung & KfW-Förderung',
   'Ich möchte eine Kontaktanfrage stellen',
 ];
 ---
 
-<section
-  id="assistent"
-  class="section section--warm"
-  aria-labelledby="assistent-titel"
+<div
+  class="assistent-widget"
   data-agent-root
   data-api-base={apiBase}
   data-tel={firma.telefon}
 >
-  <div class="wrap assistent-grid">
-    <div class="assistent-intro">
-      <p class="eyebrow">Fragen &amp; Anfrage</p>
-      <h2 id="assistent-titel" class="h2">Direkt fragen oder Anfrage vorbereiten</h2>
-      <p class="lead">
-        Stellen Sie Fragen zu Leistungen und Ablauf oder schildern Sie kurz Ihr Bauvorhaben.
-        Ihre persönlichen Kontaktdaten tragen Sie erst im letzten Schritt direkt ins Formular ein.
-      </p>
-      <div class="starter" aria-label="Beispielfragen">
-        {beispielfragen.map((frage) => (
-          <button type="button" class="chip" data-starter={frage}>
-            {frage}
-          </button>
-        ))}
-      </div>
-      <p class="hinweis">
-        Kein Ersatz für eine verbindliche Fach- oder Förderberatung. Bei dringenden Fragen rufen Sie
-        gern direkt an: <a href={firma.telefonHref}>{firma.telefon}</a>.
-      </p>
-    </div>
+  <button
+    type="button"
+    class="assistent-dock"
+    data-open-assistent
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="assistent-dialog"
+  >
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+    </svg>
+    <span>Frage stellen</span>
+  </button>
 
-    <div class="panel">
+  <div class="assistent-backdrop" data-backdrop hidden></div>
+
+  <section
+    id="assistent-dialog"
+    class="assistent-popup"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="assistent-titel"
+    data-popup
+    hidden
+  >
+    <header class="popup-kopf">
+      <div>
+        <p class="popup-eyebrow">IPB Bakenhus</p>
+        <h2 id="assistent-titel">Fragen &amp; Anfrage</h2>
+      </div>
+      <div class="kopf-aktionen">
+        <button type="button" class="kopf-reset" data-reset-chat hidden>Neu</button>
+        <button type="button" class="popup-close" data-close-popup aria-label="Assistent schließen">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="popup-body" data-popup-body>
       <div class="verlauf" data-chat-log aria-live="polite" aria-label="Gesprächsverlauf">
-        <div class="nachricht nachricht--bot">
-          <p class="rolle">Assistent</p>
-          <p>
-            Guten Tag! Ich beantworte gern Fragen zu den Leistungen der IPB Bakenhus GmbH oder
-            bereite direkt eine Anfrage für Jens Bakenhus vor. Worum geht es bei Ihrem Vorhaben?
-          </p>
+        <div class="eintrag eintrag--bot">
+          <p class="meta">Assistent</p>
+          <div class="blase blase--bot">
+            <p>
+              Guten Tag! Ich beantworte gern Fragen zu den Leistungen der IPB Bakenhus GmbH oder
+              bereite direkt eine Anfrage für Jens Bakenhus vor. Worum geht es bei Ihrem Vorhaben?
+            </p>
+          </div>
         </div>
       </div>
 
-      <form class="eingabe" data-chat-form>
-        <label class="sr-only" for="agent-input">Ihre Frage oder Ihr Vorhaben</label>
-        <input
-          id="agent-input"
-          name="frage"
-          type="text"
-          autocomplete="off"
-          maxlength="1500"
-          placeholder="Frage stellen oder Bauvorhaben kurz beschreiben …"
-          required
-        />
-        <div class="eingabe-aktionen">
-          <button type="submit" class="btn" data-chat-submit>Senden</button>
-          <button type="button" class="btn btn--ghost" data-open-contact>Anfrage-Formular öffnen</button>
+      <div class="starter" data-starter-wrap aria-label="Beispielfragen">
+        <p class="starter-titel">Häufige Fragen</p>
+        <div class="starter-liste">
+          {beispielfragen.map((frage) => (
+            <button type="button" class="chip" data-starter={frage}>
+              {frage}
+            </button>
+          ))}
         </div>
-      </form>
-      <p class="status" data-chat-status aria-live="polite"></p>
+      </div>
 
       <div class="kontakt-karte" data-contact-card hidden>
         <div class="kontakt-kopf">
-          <div>
-            <p class="eyebrow">Kontaktanfrage</p>
-            <h3>Anfrage an Jens Bakenhus senden</h3>
-          </div>
-          <button type="button" class="schliessen" data-close-contact aria-label="Formular schließen">
-            Schließen
-          </button>
+          <h3>Anfrage an Jens Bakenhus</h3>
+          <button type="button" class="text-btn" data-close-contact>Ausblenden</button>
         </div>
         <p class="kontakt-hinweis">
-          Diese Angaben werden direkt an die IPB Bakenhus GmbH übermittelt und nicht an ein
-          Sprachmodell gesendet.
+          Ihre persönlichen Daten gehen direkt an IPB Bakenhus und nicht an ein Sprachmodell.
         </p>
 
         <form class="kontakt-form" data-contact-form novalidate>
-          <!-- Honeypot gegen automatisierte Bots -->
           <div class="hp" aria-hidden="true">
             <label for="kontakt-website">Website</label>
             <input id="kontakt-website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
-          <div class="feld-reihe">
-            <div class="feld">
-              <label for="kontakt-leistung">Leistung</label>
-              <select id="kontakt-leistung" name="leistung">
-                {leistungenOptionen.map((opt) => (
-                  <option value={opt}>{opt}</option>
-                ))}
-              </select>
-            </div>
-            <div class="feld">
-              <label for="kontakt-ort">Bauort (optional)</label>
-              <input id="kontakt-ort" name="ort" type="text" maxlength="120" placeholder="z. B. Dötlingen" />
-            </div>
-          </div>
-
           <div class="feld">
-            <label for="kontakt-nachricht">Vorhaben / Zusammenfassung</label>
-            <textarea id="kontakt-nachricht" name="nachricht" rows="3" maxlength="2000" required></textarea>
+            <label for="kontakt-leistung">Leistung</label>
+            <select id="kontakt-leistung" name="leistung">
+              {leistungenOptionen.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
+            </select>
           </div>
 
           <div class="feld-reihe">
@@ -124,33 +118,62 @@ const beispielfragen = [
               <input id="kontakt-name" name="name" type="text" maxlength="120" autocomplete="name" required />
             </div>
             <div class="feld">
+              <label for="kontakt-ort">Bauort (optional)</label>
+              <input id="kontakt-ort" name="ort" type="text" maxlength="120" placeholder="z. B. Dötlingen" />
+            </div>
+          </div>
+
+          <div class="feld-reihe">
+            <div class="feld">
               <label for="kontakt-telefon">Telefon</label>
               <input id="kontakt-telefon" name="telefon" type="tel" maxlength="60" autocomplete="tel" />
+            </div>
+            <div class="feld">
+              <label for="kontakt-email">E-Mail</label>
+              <input id="kontakt-email" name="email" type="email" maxlength="160" autocomplete="email" />
             </div>
           </div>
 
           <div class="feld">
-            <label for="kontakt-email">E-Mail (oder Telefon oben angeben)</label>
-            <input id="kontakt-email" name="email" type="email" maxlength="160" autocomplete="email" />
+            <label for="kontakt-nachricht">Vorhaben / Zusammenfassung</label>
+            <textarea id="kontakt-nachricht" name="nachricht" rows="3" maxlength="2000" required></textarea>
           </div>
 
           <label class="checkbox">
             <input type="checkbox" name="datenschutz_ok" required />
             <span>
-              Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden
-              (<a href="/datenschutzerklaerung/">Datenschutzerklärung</a>).
+              Einverstanden mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage
+              (<a href="/datenschutzerklaerung/">Datenschutz</a>).
             </span>
           </label>
 
-          <div class="eingabe-aktionen">
-            <button type="submit" class="btn" data-contact-submit>Anfrage absenden</button>
-          </div>
+          <button type="submit" class="btn btn--full" data-contact-submit>Anfrage absenden</button>
           <p class="status" data-contact-status aria-live="polite"></p>
         </form>
       </div>
     </div>
-  </div>
-</section>
+
+    <footer class="popup-fuss">
+      <form class="eingabe" data-chat-form>
+        <label class="sr-only" for="agent-input">Ihre Frage oder Ihr Vorhaben</label>
+        <textarea
+          id="agent-input"
+          name="frage"
+          rows="1"
+          maxlength="1500"
+          placeholder="Frage stellen oder Vorhaben beschreiben …"
+          required
+        ></textarea>
+        <button type="submit" class="btn btn--compact" data-chat-submit>Senden</button>
+      </form>
+      <div class="fuss-meta">
+        <button type="button" class="text-btn" data-open-contact>Anfrage-Formular öffnen</button>
+        <a href={firma.telefonHref} class="fuss-tel">{firma.telefon}</a>
+      </div>
+      <p class="status" data-chat-status aria-live="polite"></p>
+    </footer>
+  </section>
+</div>
 
 <script>
   type HistoryItem = { role: 'user' | 'assistant'; content: string };
@@ -160,9 +183,16 @@ const beispielfragen = [
   if (root) {
     const apiBase = root.dataset.apiBase || 'http://127.0.0.1:8000';
     const tel = root.dataset.tel || '+49 44 32 / 9 88 91 – 40';
+
+    const popup = root.querySelector<HTMLElement>('[data-popup]')!;
+    const backdrop = root.querySelector<HTMLElement>('[data-backdrop]')!;
+    const popupBody = root.querySelector<HTMLElement>('[data-popup-body]')!;
+    const dockBtn = root.querySelector<HTMLButtonElement>('.assistent-dock')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-reset-chat]')!;
     const log = root.querySelector<HTMLElement>('[data-chat-log]')!;
+    const starterWrap = root.querySelector<HTMLElement>('[data-starter-wrap]')!;
     const chatForm = root.querySelector<HTMLFormElement>('[data-chat-form]')!;
-    const input = chatForm.querySelector<HTMLInputElement>('input[name="frage"]')!;
+    const input = chatForm.querySelector<HTMLTextAreaElement>('textarea[name="frage"]')!;
     const chatSubmit = root.querySelector<HTMLButtonElement>('[data-chat-submit]')!;
     const chatStatus = root.querySelector<HTMLElement>('[data-chat-status]')!;
     const contactCard = root.querySelector<HTMLElement>('[data-contact-card]')!;
@@ -170,22 +200,173 @@ const beispielfragen = [
     const contactSubmit = root.querySelector<HTMLButtonElement>('[data-contact-submit]')!;
     const contactStatus = root.querySelector<HTMLElement>('[data-contact-status]')!;
 
+    const initialLogHtml = log.innerHTML;
     const history: HistoryItem[] = [];
+    let lastTrigger: HTMLElement | null = null;
 
-    const appendMessage = (role: 'user' | 'assistant', text: string) => {
-      const box = document.createElement('div');
-      box.className = role === 'user' ? 'nachricht nachricht--user' : 'nachricht nachricht--bot';
+    const currentTime = () =>
+      new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
-      const label = document.createElement('p');
-      label.className = 'rolle';
-      label.textContent = role === 'user' ? 'Sie' : 'Assistent';
+    const resizeInput = () => {
+      input.style.height = 'auto';
+      input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+    };
+
+    const setPopupOpen = (open: boolean, trigger?: HTMLElement | null) => {
+      popup.hidden = !open;
+      backdrop.hidden = !open;
+      dockBtn.setAttribute('aria-expanded', String(open));
+      dockBtn.classList.toggle('is-open', open);
+      if (open) {
+        if (trigger) lastTrigger = trigger;
+        requestAnimationFrame(() => input.focus());
+      } else {
+        lastTrigger?.focus();
+      }
+    };
+
+    const detectLeistung = (text: string): string => {
+      const lower = text.toLowerCase();
+      if (/3d|visualisierung|entwurf|entwürf|animation/.test(lower)) return '3D-Entwürfe & Visualisierung';
+      if (/statik|tragwerk|bauphysik|berechnung/.test(lower)) return 'Statik & Tragwerksplanung';
+      if (/energie|kfw|bafa|förderung|foerderung|energiepass|sanier/.test(lower)) return 'Energieberatung & KfW-Förderung';
+      if (/bauantrag|genehmigung/.test(lower)) return 'Bauantrag';
+      if (/bauplanung|grundriss|neubau|anbau|umbau|planen/.test(lower)) return 'Bauplanung';
+      return 'Allgemeine Beratung / Alles aus einer Hand';
+    };
+
+    const localFaqFallback = (question: string): { reply: string; contact_draft: ContactDraft | null } => {
+      const lower = question.toLowerCase();
+      const wantsContact = /anfrage|rückruf|rueckruf|termin|kontakt|bauvorhaben|ich möchte bauen|wir wollen bauen|ich brauche|wir brauchen/.test(lower);
+      if (wantsContact) {
+        const leistung = detectLeistung(question);
+        return {
+          reply: `Gern bereite ich Ihre Anfrage für Jens Bakenhus vor. Prüfen Sie unten kurz die Angaben – für den Online-Versand muss der Agent-Service laufen, alternativ erreichen Sie uns direkt unter ${tel}.`,
+          contact_draft: {
+            leistung,
+            ort: '',
+            zusammenfassung: question.length >= 12 ? question.slice(0, 400) : `Interesse an ${leistung}.`,
+          },
+        };
+      }
+      if (/preis|kosten|honorar|teuer/.test(lower)) {
+        return {
+          reply: `Pauschale Preise nennen wir hier nicht, da jedes Bauvorhaben individuell ist. Für eine Einschätzung rufen Sie gern direkt unter ${tel} an oder starten eine Kontaktanfrage.`,
+          contact_draft: null,
+        };
+      }
+      if (/3d|visualisierung|entwurf|entwürf/.test(lower)) {
+        return {
+          reply: 'Mit 3D-Entwürfen und Visualisierungen können Sie bereits vor Baubeginn am Bildschirm durch Ihr Haus spazieren und Formen, Farben sowie Materialien prüfen und anpassen.',
+          contact_draft: null,
+        };
+      }
+      if (/statik|tragwerk|bauphysik/.test(lower)) {
+        return {
+          reply: 'Als eingetragener Tragwerksplaner übernimmt Jens Bakenhus statische Berechnungen und bauphysikalische Nachweise – für Bauherren, Architekten, Bauträger und Behörden.',
+          contact_draft: null,
+        };
+      }
+      if (/energie|kfw|bafa|förderung|foerderung|energiepass/.test(lower)) {
+        return {
+          reply: 'IPB Bakenhus bietet Vor-Ort-Energieberatung nach BAFA/KfW sowie Energiepässe für Heizung, Dämmung und Fenster. Welche Förderung konkret passt, klärt Jens Bakenhus persönlich.',
+          contact_draft: null,
+        };
+      }
+      if (/bauantrag|genehmigung/.test(lower)) {
+        return {
+          reply: 'IPB Bakenhus stellt den Bauantrag für Ihr Haus – eingebunden in die gesamte Planung aus einer Hand.',
+          contact_draft: null,
+        };
+      }
+      if (/bauplanung|leistung|angebot|alles aus einer hand/.test(lower)) {
+        return {
+          reply: 'Bei IPB Bakenhus bekommen Sie alles aus einer Hand: 3D-Entwürfe & Visualisierung, Bauplanung, Statik & Tragwerksplanung, Bauantrag sowie Energieberatung & KfW-Förderung.',
+          contact_draft: null,
+        };
+      }
+      return {
+        reply: `Die IPB Bakenhus GmbH in Dötlingen/Neerstedt bietet 3D-Entwürfe, Bauplanung, Statik, Bauantrag und Energieberatung aus einer Hand. Rufen Sie gern unter ${tel} an oder starten Sie direkt eine Anfrage.`,
+        contact_draft: null,
+      };
+    };
+
+    const scrollBodyToBottom = () => {
+      popupBody.scrollTop = popupBody.scrollHeight;
+    };
+
+    const appendMessage = (role: 'user' | 'assistant', text: string, pending = false): HTMLElement => {
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'eintrag eintrag--user' : 'eintrag eintrag--bot';
+
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = pending
+        ? 'Assistent · schreibt …'
+        : `${role === 'user' ? 'Sie' : 'Assistent'} · ${currentTime()}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = role === 'user'
+        ? 'blase blase--user'
+        : pending
+          ? 'blase blase--bot blase--laedt'
+          : 'blase blase--bot';
 
       const body = document.createElement('p');
       body.textContent = text;
 
-      box.append(label, body);
-      log.append(box);
-      log.scrollTop = log.scrollHeight;
+      bubble.append(body);
+      wrap.append(meta, bubble);
+      log.append(wrap);
+      scrollBodyToBottom();
+      return wrap;
+    };
+
+    const appendContactSummary = (data: {
+      name: string;
+      leistung: string;
+      ort: string;
+      kontakt: string;
+      nachricht: string;
+    }) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'eintrag eintrag--bot';
+
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = `Anfrage gesendet · ${currentTime()}`;
+
+      const card = document.createElement('div');
+      card.className = 'blase blase--bestaetigung';
+
+      const intro = document.createElement('p');
+      intro.className = 'bestaetigung-titel';
+      intro.textContent = 'Vielen Dank. Ihre Anfrage ist bei IPB Bakenhus eingegangen.';
+
+      const list = document.createElement('dl');
+      list.className = 'zusammenfassung';
+      const rows: [string, string][] = [
+        ['Leistung', data.leistung],
+        ['Name', data.name],
+        ['Kontakt', data.kontakt],
+      ];
+      if (data.ort) rows.splice(1, 0, ['Bauort', data.ort]);
+      rows.push(['Vorhaben', data.nachricht]);
+
+      for (const [k, v] of rows) {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        dt.textContent = k;
+        const dd = document.createElement('dd');
+        dd.textContent = v;
+        row.append(dt, dd);
+        list.append(row);
+      }
+
+      card.append(intro, list);
+      wrap.append(meta, card);
+      log.append(wrap);
+      scrollBodyToBottom();
     };
 
     const openContactCard = (draft?: ContactDraft) => {
@@ -200,22 +381,25 @@ const beispielfragen = [
         if (ortEl && draft.ort) ortEl.value = draft.ort;
         if (nachrichtEl && draft.zusammenfassung) nachrichtEl.value = draft.zusammenfassung;
       }
-      contactCard.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+      scrollBodyToBottom();
     };
 
     const sendQuestion = async (question: string) => {
       const trimmed = question.trim();
       if (!trimmed) return;
 
+      starterWrap.hidden = true;
+      resetBtn.hidden = false;
       chatStatus.textContent = '';
       chatStatus.classList.remove('status--fehler');
       appendMessage('user', trimmed);
       history.push({ role: 'user', content: trimmed });
 
       input.value = '';
+      resizeInput();
       chatSubmit.disabled = true;
       input.disabled = true;
-      chatStatus.textContent = 'Antwort wird erstellt …';
+      const pendingNode = appendMessage('assistant', 'Antwort wird erstellt …', true);
 
       try {
         const res = await fetch(`${apiBase}/api/chat`, {
@@ -232,6 +416,7 @@ const beispielfragen = [
           throw new Error(detail);
         }
 
+        pendingNode.remove();
         const reply = String(data.reply || '').trim();
         appendMessage('assistant', reply);
         history.push({ role: 'assistant', content: reply });
@@ -241,15 +426,83 @@ const beispielfragen = [
           openContactCard(data.contact_draft as ContactDraft);
         }
       } catch (err) {
-        const fallback = `Der Assistent ist gerade nicht erreichbar. Sie können trotzdem direkt das Anfrage-Formular nutzen oder uns unter ${tel} anrufen.`;
-        chatStatus.textContent = err instanceof Error && err.message ? err.message : fallback;
-        chatStatus.classList.add('status--fehler');
+        pendingNode.remove();
+        if (err instanceof TypeError) {
+          const local = localFaqFallback(trimmed);
+          appendMessage('assistant', local.reply);
+          history.push({ role: 'assistant', content: local.reply });
+          chatStatus.textContent = 'Basis-Antwort (Agent-Backend aktuell nicht verbunden).';
+          if (local.contact_draft) {
+            openContactCard(local.contact_draft);
+          }
+        } else {
+          const fallback = `Der Assistent ist gerade nicht erreichbar. Sie können trotzdem direkt das Anfrage-Formular nutzen oder uns unter ${tel} anrufen.`;
+          chatStatus.textContent = err instanceof Error && err.message ? err.message : fallback;
+          chatStatus.classList.add('status--fehler');
+        }
       } finally {
         chatSubmit.disabled = false;
         input.disabled = false;
         input.focus();
       }
     };
+
+    input.addEventListener('input', resizeInput);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      history.length = 0;
+      log.innerHTML = initialLogHtml;
+      starterWrap.hidden = false;
+      contactCard.hidden = true;
+      resetBtn.hidden = true;
+      chatStatus.textContent = '';
+      chatStatus.classList.remove('status--fehler');
+      contactStatus.textContent = '';
+      contactForm.reset();
+      input.focus();
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-open-assistent]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        el.closest('details')?.removeAttribute('open');
+        const isSameDock = el === dockBtn && !popup.hidden;
+        setPopupOpen(!isSameDock, el);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-ask-leistung]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const leistung = el.dataset.askLeistung || '';
+        setPopupOpen(true, el);
+        if (leistung) {
+          void sendQuestion(`Was beinhaltet „${leistung}“ bei IPB Bakenhus?`);
+        }
+      });
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-close-popup]')?.addEventListener('click', () => {
+      setPopupOpen(false);
+    });
+
+    backdrop.addEventListener('click', () => setPopupOpen(false));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !popup.hidden) {
+        setPopupOpen(false);
+      }
+    });
+
+    if (location.hash === '#assistent') {
+      setPopupOpen(true);
+    }
 
     chatForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -333,14 +586,22 @@ const beispielfragen = [
               : `Übermittlung fehlgeschlagen. Bitte rufen Sie uns unter ${tel} an.`
           );
         }
-        contactStatus.textContent =
-          data.message || 'Vielen Dank. Ihre Anfrage ist eingegangen.';
         contactForm.reset();
+        contactCard.hidden = true;
+        contactStatus.textContent = '';
+        resetBtn.hidden = false;
+        appendContactSummary({
+          name,
+          leistung,
+          ort,
+          kontakt: [telefon, email].filter(Boolean).join(' · '),
+          nachricht,
+        });
       } catch (err) {
         contactStatus.textContent =
-          err instanceof Error && err.message
+          err instanceof Error && err.message && !(err instanceof TypeError)
             ? err.message
-            : `Übermittlung fehlgeschlagen. Bitte rufen Sie uns direkt unter ${tel} an.`;
+            : `Übermittlung aktuell nicht möglich (Agent-Service nicht verbunden). Bitte rufen Sie uns direkt unter ${tel} an.`;
         contactStatus.classList.add('status--fehler');
       } finally {
         contactSubmit.disabled = false;
@@ -350,18 +611,255 @@ const beispielfragen = [
 </script>
 
 <style>
-  .assistent-grid {
+  .assistent-dock {
+    position: fixed;
+    right: var(--gutter);
+    bottom: calc(var(--space) * 3);
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space);
+    padding: 12px 18px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .assistent-dock:hover,
+  .assistent-dock.is-open {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .assistent-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 69;
+    background: rgba(34, 39, 43, 0.28);
+  }
+
+  .assistent-popup {
+    position: fixed;
+    right: var(--gutter);
+    bottom: calc(var(--space) * 10);
+    z-index: 70;
+    width: min(460px, calc(100vw - 32px));
+    max-height: min(700px, calc(100dvh - 112px));
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    box-shadow: 0 16px 40px rgba(34, 39, 43, 0.16);
+  }
+
+  .assistent-popup[hidden],
+  .assistent-backdrop[hidden] {
+    display: none;
+  }
+
+  .popup-kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: calc(var(--space) * 2) calc(var(--space) * 2.5);
+    background: var(--warm);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .popup-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0 0 2px;
+  }
+
+  .popup-kopf h2 {
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .kopf-aktionen {
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+  }
+
+  .kopf-reset {
+    height: 36px;
+    padding: 0 12px;
+    background: var(--paper);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .kopf-reset:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .kopf-reset[hidden] {
+    display: none;
+  }
+
+  .popup-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .popup-close:hover {
+    border-color: var(--ink);
+  }
+
+  .popup-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: calc(var(--space) * 2.5);
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: clamp(32px, 5vw, 72px);
-    align-items: start;
+    gap: calc(var(--space) * 2.5);
+    align-content: start;
+  }
+
+  .verlauf {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space) * 2);
+  }
+
+  /* Dynamisch per JS erzeugte Chat-Elemente müssen über :global() gestylt werden,
+     da Astro-Scoping-Attribute nur auf SSR-Knoten liegen. */
+  .verlauf :global(.eintrag) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .verlauf :global(.eintrag--bot) {
+    align-items: flex-start;
+  }
+
+  .verlauf :global(.eintrag--user) {
+    align-items: flex-end;
+  }
+
+  .verlauf :global(.meta) {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0;
+    padding: 0 2px;
+  }
+
+  .verlauf :global(.blase) {
+    max-width: 88%;
+    padding: 12px 16px;
+    border-radius: 2px;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .verlauf :global(.blase p) {
+    margin: 0;
+  }
+
+  .verlauf :global(.blase--bot) {
+    background: var(--warm);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .verlauf :global(.blase--user) {
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--ink);
+  }
+
+  .verlauf :global(.blase--laedt) {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .verlauf :global(.blase--bestaetigung) {
+    max-width: 100%;
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    white-space: normal;
+  }
+
+  .verlauf :global(.bestaetigung-titel) {
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .verlauf :global(.zusammenfassung) {
+    margin: 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+  }
+
+  .verlauf :global(.zusammenfassung div) {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .verlauf :global(.zusammenfassung div:last-child) {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .verlauf :global(.zusammenfassung dt) {
+    color: var(--muted);
+  }
+
+  .verlauf :global(.zusammenfassung dd) {
+    margin: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
   }
 
   .starter {
+    display: grid;
+    gap: var(--space);
+  }
+
+  .starter-titel {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .starter-liste {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space);
-    margin: calc(var(--space) * 4) 0;
   }
 
   .chip {
@@ -369,10 +867,10 @@ const beispielfragen = [
     color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 2px;
-    padding: 8px 14px;
+    padding: 8px 12px;
     font: inherit;
-    font-size: 0.95rem;
-    line-height: 1.35;
+    font-size: 0.88rem;
+    line-height: 1.3;
     text-align: left;
     cursor: pointer;
     transition: border-color 0.15s;
@@ -382,54 +880,48 @@ const beispielfragen = [
     border-color: var(--ink);
   }
 
-  .hinweis {
-    font-size: 0.95rem;
+  .kontakt-karte {
+    padding-top: calc(var(--space) * 2);
+    border-top: 1px solid var(--ink);
+  }
+
+  .kontakt-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: var(--space);
+  }
+
+  .kontakt-kopf h3 {
+    font-size: 1.15rem;
+  }
+
+  .kontakt-hinweis {
+    font-size: 0.88rem;
     color: var(--muted);
-    max-width: 44ch;
-    margin: 0;
-  }
-
-  .panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: calc(var(--space) * 3);
-  }
-
-  .verlauf {
-    display: grid;
-    gap: calc(var(--space) * 2);
-    max-height: 360px;
-    overflow-y: auto;
-    padding-bottom: calc(var(--space) * 2);
     margin-bottom: calc(var(--space) * 2);
-    border-bottom: 1px solid var(--line);
   }
 
-  .nachricht {
-    padding: calc(var(--space) * 2);
-    border: 1px solid var(--line);
-    background: var(--warm);
-  }
-
-  .nachricht--user {
-    background: var(--paper);
-    border-color: var(--ink);
-  }
-
-  .nachricht p:last-child {
-    margin-bottom: 0;
-  }
-
-  .rolle {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--muted);
-    margin-bottom: calc(var(--space) * 0.5);
-  }
-
-  .eingabe {
+  .kontakt-form {
     display: grid;
     gap: calc(var(--space) * 1.5);
+  }
+
+  .feld-reihe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--space) * 1.5);
+  }
+
+  .feld {
+    display: grid;
+    gap: 4px;
+  }
+
+  .feld label {
+    font-size: 0.85rem;
+    color: var(--muted);
   }
 
   input[type='text'],
@@ -439,12 +931,12 @@ const beispielfragen = [
   textarea {
     width: 100%;
     font: inherit;
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 2px;
-    padding: 12px 14px;
+    padding: 9px 12px;
   }
 
   input:focus,
@@ -453,114 +945,111 @@ const beispielfragen = [
     border-color: var(--ink);
   }
 
-  .eingabe-aktionen {
-    display: flex;
-    flex-wrap: wrap;
-    gap: calc(var(--space) * 1.5);
-  }
-
-  .eingabe-aktionen .btn {
-    border: 0;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  .eingabe-aktionen .btn--ghost {
-    border: 1.5px solid var(--ink);
-  }
-
-  .eingabe-aktionen button:disabled {
-    opacity: 0.55;
-    cursor: wait;
-  }
-
-  .status {
-    min-height: 1.5em;
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin: calc(var(--space) * 1.5) 0 0;
-  }
-
-  .status--fehler {
-    color: var(--accent-ink);
-  }
-
-  .kontakt-karte {
-    margin-top: calc(var(--space) * 3);
-    padding-top: calc(var(--space) * 3);
-    border-top: 1px solid var(--ink);
-  }
-
-  .kontakt-kopf {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: calc(var(--space) * 1.5);
-  }
-
-  .kontakt-kopf .eyebrow {
-    margin-bottom: var(--space);
-  }
-
-  .kontakt-kopf h3 {
-    font-size: 1.5rem;
-  }
-
-  .schliessen {
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.9rem;
-    padding: 6px 12px;
-    cursor: pointer;
-  }
-
-  .schliessen:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-
-  .kontakt-hinweis {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-bottom: calc(var(--space) * 2.5);
-  }
-
-  .kontakt-form {
-    display: grid;
-    gap: calc(var(--space) * 2);
-  }
-
-  .feld-reihe {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: calc(var(--space) * 2);
-  }
-
-  .feld {
-    display: grid;
-    gap: 6px;
-  }
-
-  .feld label {
-    font-size: 0.92rem;
-    color: var(--muted);
-  }
-
   .checkbox {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    font-size: 0.92rem;
+    gap: 8px;
+    font-size: 0.85rem;
+    line-height: 1.4;
     color: var(--muted);
     cursor: pointer;
   }
 
   .checkbox input {
-    margin-top: 4px;
+    margin-top: 3px;
     flex: none;
+  }
+
+  .popup-fuss {
+    padding: calc(var(--space) * 2) calc(var(--space) * 2.5);
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .eingabe {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space);
+  }
+
+  .eingabe textarea {
+    flex: 1 1 auto;
+    min-width: 0;
+    resize: none;
+    line-height: 1.4;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+
+  .btn--compact {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    flex: none;
+  }
+
+  .btn--full {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.98rem;
+    padding: 11px 16px;
+  }
+
+  .btn--compact:disabled,
+  .btn--full:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+
+  .fuss-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: var(--space);
+    font-size: 0.85rem;
+  }
+
+  .text-btn {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line);
+    cursor: pointer;
+  }
+
+  .text-btn:hover {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent-ink);
+  }
+
+  .fuss-tel {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .fuss-tel:hover {
+    color: var(--ink);
+  }
+
+  .status {
+    min-height: 1.25em;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  .status--fehler {
+    color: var(--accent-ink);
   }
 
   .hp {
@@ -583,16 +1072,26 @@ const beispielfragen = [
     border: 0;
   }
 
-  @media (max-width: 960px) {
-    .assistent-grid {
-      grid-template-columns: 1fr;
+  @media (prefers-reduced-motion: reduce) {
+    .assistent-dock,
+    .chip {
+      transition: none;
     }
   }
 
   @media (max-width: 600px) {
-    .panel {
-      padding: calc(var(--space) * 2);
+    .assistent-dock {
+      bottom: calc(var(--space) * 2);
+      padding: 10px 14px;
+      font-size: 0.9rem;
     }
+
+    .assistent-popup {
+      inset: 12px;
+      width: auto;
+      max-height: none;
+    }
+
     .feld-reihe {
       grid-template-columns: 1fr;
     }

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "agent": "cd agent && uv run --extra dev uvicorn app.main:app --reload --port 8000"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

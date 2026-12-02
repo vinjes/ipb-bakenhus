@@ -1,9 +1,3 @@
-import statik from '../assets/images/Statik-Tragwerksplanung.png';
-import bauantrag from '../assets/images/Baunantrag-stellen.png';
-import visualisierung from '../assets/images/3D-Entwurf-Haus-Visualisierung.png';
-import bauplanung from '../assets/images/Bauplanung-Bauplaner.png';
-import energie from '../assets/images/Energieberatung-KfW-Foerderung.png';
-
 export const firma = {
   name: 'IPB Bakenhus GmbH',
   strasse: 'Schulweg 11',
@@ -20,45 +14,40 @@ export const leistungen = [
   {
     id: 'visualisierung',
     titel: '3D-Entwürfe & Visualisierung',
-    claim: 'Durch Ihr Haus spazieren, bevor es gebaut ist',
+    claim: 'Sehen, wie es wird, bevor es steht',
     text: [
       'Sich ein Haus räumlich vorzustellen, ist nicht jedem gegeben. Mit aufwändigen Computerprogrammen gehen wir mit Ihnen durch Ihr Haus, bevor es überhaupt gebaut ist.',
       'Am Bildschirm sind Materialien, Formen und Farben sichtbar und austauschbar. So können Sie Änderungen vornehmen und jedes Detail genau planen. Selbst komplexe Gebäude machen wir mit einer 3D-Animation von innen und außen erlebbar.',
     ],
-    bild: visualisierung,
   },
   {
     id: 'bauplanung',
     titel: 'Bauplanung',
-    claim: 'Vom Entwurf bis zur Planung: lebendig, funktionell und individuell',
+    claim: 'Aus Ihren Wünschen wird ein Plan, der funktioniert',
     text: [],
-    bild: bauplanung,
   },
   {
     id: 'statik',
     titel: 'Statik & Tragwerksplanung',
-    claim: 'Als eingetragener Tragwerksplaner haben Sie mit uns einen Fachmann an Ihrer Seite',
+    claim: 'Als eingetragener Tragwerksplaner sorgen wir dafür, dass es trägt',
     text: [
       'Kein Haus ist wie das andere. Bei jedem spielt die Statik eine tragende Rolle, denn das Tragwerk muss sicher und zuverlässig sein. Deshalb gehören die statische Berechnung und die bauphysikalischen Nachweise zu unseren Arbeitsschwerpunkten.',
       'Mit Erfahrung, regelmäßigen Weiterbildungen und leistungsfähiger Software finden wir für Bauherren, Architekten, Bauträger und Behörden eine bautechnisch optimale Lösung.',
     ],
-    bild: statik,
   },
   {
     id: 'bauantrag',
     titel: 'Bauantrag',
-    claim: 'Wir stellen den Bauantrag für Ihr Haus',
+    claim: 'Den Papierkram übernehmen wir',
     text: [],
-    bild: bauantrag,
   },
   {
     id: 'energie',
     titel: 'Energieberatung & KfW-Förderung',
-    claim: 'Als Energieberater finden wir einen Weg, Ihren Verbrauch zu senken',
+    claim: 'Weniger verbrauchen, Förderung mitnehmen',
     text: [
       'Energie wird teurer. Unsere Energiekonzepte senken den Verbrauch deutlich, für Mieter und Hausbesitzer gleichermaßen. Die Kosten einer Vor-Ort-Beratung (BAFA/KfW) kommen über Förderung und Einsparung schnell wieder herein.',
       'Ein Energiepass macht sichtbar, wie viel Ihr Haus verbraucht und wo die Schwachstellen liegen: Heizung, Dämmung, Fenster, das volle Programm.',
     ],
-    bild: energie,
   },
 ];

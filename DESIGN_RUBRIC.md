@@ -13,7 +13,7 @@
 ## Projekt
 - Akzentfarbe nur `#E66010` (`--accent`); kleiner orangefarbener Text in `--accent-ink` `#B0480A` (Kontrast ≥ 4.5:1)
 - Text auf Orange immer Anthrazit `--ink` (5.5:1), nie Weiß
-- Orange nur für: Hauptbutton, Fortschrittsbalken, Momentenlinie, Fokusring. Labels und Linien neutral
+- Orange nur für: Hauptbutton, Fortschrittsbalken, Momentenlinie und Lastpfad, Fokusring. Labels und Linien neutral
 - Überschriften und Buttons ohne Schlusspunkt (Ausnahme: Claim „Hauskonzepte zum Wohlfühlen.“)
 - Einziger Farbverlauf: Orange von links über dem Hero-Bild (wie alte Seite, schwächer), darüber dunkle Abdunklung unten
 - Keine Parallax; Bewegung nur Einblenden, Fortschritt und die Formel-Szene
