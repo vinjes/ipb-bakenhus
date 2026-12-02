@@ -1,3 +1,6 @@
+// Interne Links mit base-Pfad (GitHub-Pages-Vorschau läuft unter /ipb-bakenhus/)
+export const pfad = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
+
 export const firma = {
   name: 'IPB Bakenhus GmbH',
   strasse: 'Schulweg 11',

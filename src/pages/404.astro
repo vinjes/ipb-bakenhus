@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { firma, leistungen } from '../data/site';
+import { firma, leistungen, pfad } from '../data/site';
 ---
 <Base title="Seite nicht gefunden" description="Diese Seite gibt es nicht mehr. Hier geht es weiter zu den Leistungen der IPB Bakenhus GmbH.">
   <section class="section">
@@ -10,13 +10,13 @@ import { firma, leistungen } from '../data/site';
         <h1>Diese Seite gibt es nicht mehr</h1>
         <p class="lead">Vielleicht haben Sie einen alten Link erwischt. Unsere Website ist neu, die Inhalte finden Sie hier.</p>
         <div class="aktionen">
-          <a href="/" class="btn">Zur Startseite</a>
+          <a href={pfad('/')} class="btn">Zur Startseite</a>
           <a href={firma.telefonHref} class="btn btn--ghost">{firma.telefon}</a>
         </div>
       </div>
       <nav aria-label="Leistungen" class="links">
-        {leistungen.map((l) => <a href={`/#${l.id}`}>{l.titel}</a>)}
-        <a href="/#kontakt">Kontakt</a>
+        {leistungen.map((l) => <a href={pfad(`/#${l.id}`)}>{l.titel}</a>)}
+        <a href={pfad('/#kontakt')}>Kontakt</a>
       </nav>
     </div>
   </section>

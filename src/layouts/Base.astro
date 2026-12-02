@@ -5,7 +5,7 @@ import { Image, getImage } from 'astro:assets';
 import logo from '../assets/images/Logo_navi-1.png';
 import hero from '../assets/images/homebg2-1.png';
 import Assistent from '../components/Assistent.astro';
-import { firma, leistungen } from '../data/site';
+import { firma, leistungen, pfad } from '../data/site';
 
 interface Props {
   title?: string;
@@ -21,11 +21,11 @@ const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', f
 const ogUrl = new URL(og.src, Astro.site);
 
 // Firmendaten für Google (nur Startseite); nur Angaben, die auf der Seite stehen
-const jsonLd = Astro.url.pathname === '/' && {
+const jsonLd = Astro.url.pathname === pfad('/') && {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: firma.name,
-  url: Astro.site?.href,
+  url: new URL(pfad('/'), Astro.site).href,
   image: ogUrl.href,
   logo: new URL(logo.src, Astro.site).href,
   telephone: '+49 4432 9889140',
@@ -48,9 +48,10 @@ const jsonLd = Astro.url.pathname === '/' && {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {process.env.NOINDEX && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={pfad('/favicon.png')} />
+    <link rel="apple-touch-icon" href={pfad('/favicon.png')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content="IPB Bakenhus" />
@@ -68,23 +69,23 @@ const jsonLd = Astro.url.pathname === '/' && {
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href="/" class="logo" aria-label="IPB Bakenhus, zur Startseite">
+        <a href={pfad('/')} class="logo" aria-label="IPB Bakenhus, zur Startseite">
           <Image src={logo} alt="" width={120} loading="eager" />
         </a>
         <nav aria-label="Hauptnavigation">
-          <a href="/#leistungen">Leistungen</a>
-          <a href="/#ueber-uns">Über uns</a>
+          <a href={pfad('/#leistungen')}>Leistungen</a>
+          <a href={pfad('/#ueber-uns')}>Über uns</a>
           <a href="#assistent" data-open-assistent>Fragen</a>
-          <a href="/#kontakt">Kontakt</a>
+          <a href={pfad('/#kontakt')}>Kontakt</a>
           <a href={firma.telefonHref} class="tel">{firma.telefon}</a>
-          <a href="/#kontakt" class="btn">Jetzt anfragen</a>
+          <a href={pfad('/#kontakt')} class="btn">Jetzt anfragen</a>
           <details class="menu">
             <summary>Menü</summary>
             <div class="menu-panel">
-              <a href="/#leistungen">Leistungen</a>
-              <a href="/#ueber-uns">Über uns</a>
+              <a href={pfad('/#leistungen')}>Leistungen</a>
+              <a href={pfad('/#ueber-uns')}>Über uns</a>
               <a href="#assistent" data-open-assistent>Fragen &amp; Anfrage</a>
-              <a href="/#kontakt">Kontakt</a>
+              <a href={pfad('/#kontakt')}>Kontakt</a>
               <a href={firma.telefonHref}>{firma.telefon}</a>
             </div>
           </details>
@@ -108,8 +109,8 @@ const jsonLd = Astro.url.pathname === '/' && {
           <p>Tel. <a href={firma.telefonHref}>{firma.telefon}</a><br />Fax {firma.fax}</p>
         </div>
         <nav aria-label="Rechtliches" class="footer-legal">
-          <a href="/impressum/">Impressum</a>
-          <a href="/datenschutzerklaerung/">Datenschutz</a>
+          <a href={pfad('/impressum/')}>Impressum</a>
+          <a href={pfad('/datenschutzerklaerung/')}>Datenschutz</a>
         </nav>
       </div>
     </footer>

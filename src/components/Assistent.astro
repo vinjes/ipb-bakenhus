@@ -1,5 +1,5 @@
 ---
-import { firma } from '../data/site';
+import { firma, pfad } from '../data/site';
 
 const apiBase = (import.meta.env.PUBLIC_AGENT_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const leistungenOptionen = [
@@ -143,7 +143,7 @@ const beispielfragen = [
             <input type="checkbox" name="datenschutz_ok" required />
             <span>
               Einverstanden mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage
-              (<a href="/datenschutzerklaerung/">Datenschutz</a>).
+              (<a href={pfad('/datenschutzerklaerung/')}>Datenschutz</a>).
             </span>
           </label>
 
