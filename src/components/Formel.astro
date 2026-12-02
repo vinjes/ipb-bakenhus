@@ -1,0 +1,133 @@
+---
+// Formel vom Kunden gewünscht: max. Biegemoment am Einfeldträger unter Gleichlast, q·ℓ²/8.
+// Scroll-Szene: --sp (0..1, gesetzt in Base.astro). Jeder Formelteil leuchtet auf, wenn er in der Skizze passiert:
+// Last q (0.05–0.25) → Spannweite ℓ (0.3–0.45) → Momentenlinie und /8 (0.5–0.8).
+const schluessel = [
+  { sym: 'q', cls: 'a-q', titel: 'Last', text: 'Was pro Meter auf den Balken drückt: Dach, Schnee, Decke' },
+  { sym: 'ℓ', cls: 'a-l', titel: 'Spannweite', text: 'Abstand zwischen den beiden Auflagern' },
+  { sym: 'M', sub: 'max', cls: 'a-m', titel: 'Größtes Biegemoment', text: 'Stärkste Beanspruchung, genau in der Mitte' },
+];
+---
+<section class="formel section" aria-labelledby="formel-titel">
+  <div class="wrap formel-grid" data-scene>
+    <div class="formel-text reveal">
+      <p class="eyebrow">Statik</p>
+      <h2 id="formel-titel" class="h2">Damit Ihr Haus trägt, rechnen wir nach</h2>
+      <p class="lead">Handwerkszeug jedes Tragwerksplaners: So stark wird ein gleichmäßig belasteter Balken beansprucht.</p>
+      <ul class="schluessel">
+        {schluessel.map((s) => (
+          <li class={s.cls}>
+            <span class="sym">{s.sym}{s.sub && <sub>{s.sub}</sub>}</span>
+            <span><strong>{s.titel}</strong><span class="erkl">{s.text}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="merke">Doppelte Spannweite heißt vierfaches Moment, weil ℓ im Quadrat steht.</p>
+    </div>
+    <div class="buehne">
+      <figure class="formel-figur" data-sticky>
+        <div class="formel-math" role="img" aria-label="M max gleich q mal l Quadrat durch 8">
+          <span class="a-m"><span class="var">M</span><sub>max</sub></span>
+          <span class="op">=</span>
+          <span class="bruch">
+            <span class="zaehler">
+              <span class="a-q var">q</span>
+              <span class="op a-l">·</span>
+              <span class="a-l"><span class="var">ℓ</span><sup>2</sup></span>
+            </span>
+            <span class="nenner a-m">8</span>
+          </span>
+        </div>
+        <svg viewBox="0 0 400 214" class="formel-skizze" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <g class="last">
+              {Array.from({ length: 11 }, (_, i) => 40 + i * 32).map((x) => (
+                <path d={`M${x} 26 V48 m-4 -7 l4 7 l4 -7`} />
+              ))}
+              <path d="M40 26 H360" />
+            </g>
+            <path d="M40 54 H360" stroke-width="4" />
+            <path d="M40 56 l-11 18 h22 z M360 56 l-11 18 h22 z M347 80 h26" />
+            <path class="mass" d="M40 104 H360" pathLength="1" />
+            <path class="mass-enden" d="M40 96 V112 M360 96 V112" />
+            <path d="M40 146 H360" stroke-dasharray="3 5" opacity="0.5" />
+            <path class="moment" d="M40 146 Q200 260 360 146" pathLength="1" stroke="var(--accent)" stroke-width="3" />
+          </g>
+          <text class="last var" x="200" y="18">q</text>
+          <text class="mass-label var" x="200" y="132">ℓ</text>
+          <text class="m-label" x="200" y="190">M<tspan dy="4" font-size="11">max</tspan></text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .formel-grid {
+    --sp: 1;
+    --last: clamp(0, (var(--sp) - 0.05) / 0.2, 1);
+    --mass: clamp(0, (var(--sp) - 0.3) / 0.15, 1);
+    --moment: clamp(0, (var(--sp) - 0.5) / 0.3, 1);
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start;
+  }
+  /* Je Formelteil: blass → voll, sobald sein Schritt erreicht ist */
+  .a-q { --on: var(--last); }
+  .a-l { --on: var(--mass); }
+  .a-m { --on: clamp(0, (var(--moment) - 0.8) / 0.2, 1); }
+
+  .formel-text { position: sticky; top: 104px; }
+  .formel-figur { position: sticky; top: 120px; }
+  /* Niedrige Fenster: Text passt nicht neben die Bühne, also normal mitscrollen */
+  @media (max-height: 820px) { .formel-text { position: static; } }
+  .buehne { min-height: 190vh; }
+  .formel-figur { margin: 0; padding: clamp(24px, 4vw, 48px); background: #fff; border: 1px solid var(--line); }
+
+  /* Variablen kursiv in Matheschrift (wie in der Vorlage), Zahlen und Zeichen in der Hausschrift */
+  .var { font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif; font-style: italic; }
+  .formel-math {
+    display: flex; align-items: center; justify-content: center; gap: 0.3em;
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem); line-height: 1; margin-bottom: 32px;
+    font-variant-numeric: lining-nums;
+  }
+  .formel-math > span, .zaehler > span, .nenner { opacity: calc(0.2 + 0.8 * var(--on, 1)); transition: opacity 0.2s; }
+  .formel-math sub { font-size: 0.4em; font-family: var(--font); font-style: normal; vertical-align: -0.35em; margin-left: 0.04em; }
+  .formel-math sup { font-size: 0.5em; vertical-align: 0.8em; margin-left: 0.26em; }
+  .op { font-weight: 300; }
+  .bruch { display: inline-grid; justify-items: center; }
+  .zaehler { display: flex; align-items: baseline; gap: 0.24em; padding: 0 0.15em 0.12em; }
+  .nenner { width: 100%; text-align: center; border-top: 0.05em solid currentColor; padding-top: 0.12em; font-weight: 300; }
+
+  .formel-skizze { width: 100%; color: var(--ink); overflow: visible; }
+  .formel-skizze text { font-size: 18px; text-anchor: middle; fill: currentColor; }
+  .last { opacity: var(--last); transform: translateY(calc((1 - var(--last)) * -16px)); }
+  .mass { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--mass)); }
+  .mass-enden, .mass-label { opacity: var(--mass); }
+  .moment { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--moment)); }
+  .m-label { opacity: clamp(0, (var(--moment) - 0.8) / 0.2, 1); fill: var(--accent-ink) !important; font-size: 16px !important; }
+
+  /* Schlüssel: gleiche Zeilen wie die Qualifikationen, aktive Zeile in voller Farbe */
+  .schluessel { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid var(--ink); }
+  .schluessel li {
+    display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+    opacity: calc(0.4 + 0.6 * var(--on, 1)); transition: opacity 0.2s;
+  }
+  .sym { font-size: 1.75rem; line-height: 1; font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif; font-style: italic; }
+  .sym sub { font-size: 0.45em; font-family: var(--font); font-style: normal; }
+  .schluessel strong { display: block; font-weight: 500; }
+  .erkl { color: var(--muted); font-size: 1rem; }
+  .merke { margin: 24px 0 0; font-size: 1rem; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .formel-grid { grid-template-columns: 1fr; }
+    .formel-text { position: static; }
+    /* Handy: Schlüssel steht über der Bühne und scrollt weg, deshalb dort immer voll sichtbar */
+    .schluessel li { opacity: 1; }
+    .formel-figur { top: max(84px, calc(50svh - 190px)); }
+    .buehne { min-height: 120svh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .buehne { min-height: 0; }
+    .formel-text, .formel-figur { position: static; }
+  }
+</style>

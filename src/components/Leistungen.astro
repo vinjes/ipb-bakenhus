@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { leistungen } from '../data/site';
+---
+<section id="leistungen" class="section" aria-labelledby="leistungen-titel">
+  <div class="wrap">
+    <div class="kopf reveal">
+      <div>
+        <p class="eyebrow">Leistungen</p>
+        <h2 id="leistungen-titel" class="h2">Vom ersten Strich bis zur Förderung</h2>
+      </div>
+      <p class="lead">Fünf Schritte, ein Ansprechpartner. Sie müssen nicht zwischen Planer, Statiker und Energieberater vermitteln.</p>
+    </div>
+    <ol class="liste">
+      {leistungen.map((l, i) => (
+        <li id={l.id} class="eintrag reveal">
+          <div class="titel">
+            <span class="nr">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{l.titel}</h3>
+          </div>
+          <div class="text">
+            <p class="claim">{l.claim}</p>
+            {l.text.map((t) => <p>{t}</p>)}
+          </div>
+          <Image src={l.bild} alt="" widths={[360, 720]} sizes="(max-width: 860px) 100vw, 25vw" class="bild" />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .kopf { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; margin-bottom: 56px; }
+  .kopf .lead { margin: 0; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .eintrag {
+    display: grid; grid-template-columns: 4fr 5fr 3fr; gap: clamp(24px, 4vw, 64px);
+    padding: 40px 0; border-bottom: 1px solid var(--line); align-items: start;
+  }
+  .nr { display: block; color: var(--muted); font-size: 0.95rem; font-weight: 500; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+  .eintrag h3 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.1; }
+  .claim { font-size: 1.35rem; line-height: 1.4; }
+  .text p:not(.claim) { color: var(--muted); }
+  .text p:last-child { margin-bottom: 0; }
+  .bild { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (max-width: 960px) {
+    .eintrag { grid-template-columns: 1fr 1fr; }
+    .titel { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .kopf { grid-template-columns: 1fr; }
+    .eintrag { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+    .bild { grid-row: 2; aspect-ratio: 16 / 9; }
+  }
+</style>

@@ -1,0 +1,600 @@
+---
+import { firma } from '../data/site';
+
+const apiBase = (import.meta.env.PUBLIC_AGENT_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const leistungenOptionen = [
+  '3D-Entwürfe & Visualisierung',
+  'Bauplanung',
+  'Statik & Tragwerksplanung',
+  'Bauantrag',
+  'Energieberatung & KfW-Förderung',
+  'Allgemeine Beratung / Alles aus einer Hand',
+];
+const beispielfragen = [
+  'Welche Leistungen bietet IPB an?',
+  'Was beinhaltet die Statik & Tragwerksplanung?',
+  'Wie hilft die Energieberatung bei KfW & BAFA?',
+  'Ich möchte eine Kontaktanfrage stellen',
+];
+---
+
+<section
+  id="assistent"
+  class="section section--warm"
+  aria-labelledby="assistent-titel"
+  data-agent-root
+  data-api-base={apiBase}
+  data-tel={firma.telefon}
+>
+  <div class="wrap assistent-grid">
+    <div class="assistent-intro">
+      <p class="eyebrow">Fragen &amp; Anfrage</p>
+      <h2 id="assistent-titel" class="h2">Direkt fragen oder Anfrage vorbereiten</h2>
+      <p class="lead">
+        Stellen Sie Fragen zu Leistungen und Ablauf oder schildern Sie kurz Ihr Bauvorhaben.
+        Ihre persönlichen Kontaktdaten tragen Sie erst im letzten Schritt direkt ins Formular ein.
+      </p>
+      <div class="starter" aria-label="Beispielfragen">
+        {beispielfragen.map((frage) => (
+          <button type="button" class="chip" data-starter={frage}>
+            {frage}
+          </button>
+        ))}
+      </div>
+      <p class="hinweis">
+        Kein Ersatz für eine verbindliche Fach- oder Förderberatung. Bei dringenden Fragen rufen Sie
+        gern direkt an: <a href={firma.telefonHref}>{firma.telefon}</a>.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="verlauf" data-chat-log aria-live="polite" aria-label="Gesprächsverlauf">
+        <div class="nachricht nachricht--bot">
+          <p class="rolle">Assistent</p>
+          <p>
+            Guten Tag! Ich beantworte gern Fragen zu den Leistungen der IPB Bakenhus GmbH oder
+            bereite direkt eine Anfrage für Jens Bakenhus vor. Worum geht es bei Ihrem Vorhaben?
+          </p>
+        </div>
+      </div>
+
+      <form class="eingabe" data-chat-form>
+        <label class="sr-only" for="agent-input">Ihre Frage oder Ihr Vorhaben</label>
+        <input
+          id="agent-input"
+          name="frage"
+          type="text"
+          autocomplete="off"
+          maxlength="1500"
+          placeholder="Frage stellen oder Bauvorhaben kurz beschreiben …"
+          required
+        />
+        <div class="eingabe-aktionen">
+          <button type="submit" class="btn" data-chat-submit>Senden</button>
+          <button type="button" class="btn btn--ghost" data-open-contact>Anfrage-Formular öffnen</button>
+        </div>
+      </form>
+      <p class="status" data-chat-status aria-live="polite"></p>
+
+      <div class="kontakt-karte" data-contact-card hidden>
+        <div class="kontakt-kopf">
+          <div>
+            <p class="eyebrow">Kontaktanfrage</p>
+            <h3>Anfrage an Jens Bakenhus senden</h3>
+          </div>
+          <button type="button" class="schliessen" data-close-contact aria-label="Formular schließen">
+            Schließen
+          </button>
+        </div>
+        <p class="kontakt-hinweis">
+          Diese Angaben werden direkt an die IPB Bakenhus GmbH übermittelt und nicht an ein
+          Sprachmodell gesendet.
+        </p>
+
+        <form class="kontakt-form" data-contact-form novalidate>
+          <!-- Honeypot gegen automatisierte Bots -->
+          <div class="hp" aria-hidden="true">
+            <label for="kontakt-website">Website</label>
+            <input id="kontakt-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="feld-reihe">
+            <div class="feld">
+              <label for="kontakt-leistung">Leistung</label>
+              <select id="kontakt-leistung" name="leistung">
+                {leistungenOptionen.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+            <div class="feld">
+              <label for="kontakt-ort">Bauort (optional)</label>
+              <input id="kontakt-ort" name="ort" type="text" maxlength="120" placeholder="z. B. Dötlingen" />
+            </div>
+          </div>
+
+          <div class="feld">
+            <label for="kontakt-nachricht">Vorhaben / Zusammenfassung</label>
+            <textarea id="kontakt-nachricht" name="nachricht" rows="3" maxlength="2000" required></textarea>
+          </div>
+
+          <div class="feld-reihe">
+            <div class="feld">
+              <label for="kontakt-name">Ihr Name</label>
+              <input id="kontakt-name" name="name" type="text" maxlength="120" autocomplete="name" required />
+            </div>
+            <div class="feld">
+              <label for="kontakt-telefon">Telefon</label>
+              <input id="kontakt-telefon" name="telefon" type="tel" maxlength="60" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="feld">
+            <label for="kontakt-email">E-Mail (oder Telefon oben angeben)</label>
+            <input id="kontakt-email" name="email" type="email" maxlength="160" autocomplete="email" />
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" name="datenschutz_ok" required />
+            <span>
+              Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden
+              (<a href="/datenschutzerklaerung/">Datenschutzerklärung</a>).
+            </span>
+          </label>
+
+          <div class="eingabe-aktionen">
+            <button type="submit" class="btn" data-contact-submit>Anfrage absenden</button>
+          </div>
+          <p class="status" data-contact-status aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  type HistoryItem = { role: 'user' | 'assistant'; content: string };
+  type ContactDraft = { leistung: string; ort: string; zusammenfassung: string };
+
+  const root = document.querySelector<HTMLElement>('[data-agent-root]');
+  if (root) {
+    const apiBase = root.dataset.apiBase || 'http://127.0.0.1:8000';
+    const tel = root.dataset.tel || '+49 44 32 / 9 88 91 – 40';
+    const log = root.querySelector<HTMLElement>('[data-chat-log]')!;
+    const chatForm = root.querySelector<HTMLFormElement>('[data-chat-form]')!;
+    const input = chatForm.querySelector<HTMLInputElement>('input[name="frage"]')!;
+    const chatSubmit = root.querySelector<HTMLButtonElement>('[data-chat-submit]')!;
+    const chatStatus = root.querySelector<HTMLElement>('[data-chat-status]')!;
+    const contactCard = root.querySelector<HTMLElement>('[data-contact-card]')!;
+    const contactForm = root.querySelector<HTMLFormElement>('[data-contact-form]')!;
+    const contactSubmit = root.querySelector<HTMLButtonElement>('[data-contact-submit]')!;
+    const contactStatus = root.querySelector<HTMLElement>('[data-contact-status]')!;
+
+    const history: HistoryItem[] = [];
+
+    const appendMessage = (role: 'user' | 'assistant', text: string) => {
+      const box = document.createElement('div');
+      box.className = role === 'user' ? 'nachricht nachricht--user' : 'nachricht nachricht--bot';
+
+      const label = document.createElement('p');
+      label.className = 'rolle';
+      label.textContent = role === 'user' ? 'Sie' : 'Assistent';
+
+      const body = document.createElement('p');
+      body.textContent = text;
+
+      box.append(label, body);
+      log.append(box);
+      log.scrollTop = log.scrollHeight;
+    };
+
+    const openContactCard = (draft?: ContactDraft) => {
+      contactCard.hidden = false;
+      contactStatus.textContent = '';
+      contactStatus.classList.remove('status--fehler');
+      if (draft) {
+        const leistungEl = contactForm.querySelector<HTMLSelectElement>('select[name="leistung"]');
+        const ortEl = contactForm.querySelector<HTMLInputElement>('input[name="ort"]');
+        const nachrichtEl = contactForm.querySelector<HTMLTextAreaElement>('textarea[name="nachricht"]');
+        if (leistungEl && draft.leistung) leistungEl.value = draft.leistung;
+        if (ortEl && draft.ort) ortEl.value = draft.ort;
+        if (nachrichtEl && draft.zusammenfassung) nachrichtEl.value = draft.zusammenfassung;
+      }
+      contactCard.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    };
+
+    const sendQuestion = async (question: string) => {
+      const trimmed = question.trim();
+      if (!trimmed) return;
+
+      chatStatus.textContent = '';
+      chatStatus.classList.remove('status--fehler');
+      appendMessage('user', trimmed);
+      history.push({ role: 'user', content: trimmed });
+
+      input.value = '';
+      chatSubmit.disabled = true;
+      input.disabled = true;
+      chatStatus.textContent = 'Antwort wird erstellt …';
+
+      try {
+        const res = await fetch(`${apiBase}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history.slice(-12) }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const detail = typeof data.detail === 'string'
+            ? data.detail
+            : `Der Assistent ist momentan nicht erreichbar. Rufen Sie uns gern direkt unter ${tel} an.`;
+          throw new Error(detail);
+        }
+
+        const reply = String(data.reply || '').trim();
+        appendMessage('assistant', reply);
+        history.push({ role: 'assistant', content: reply });
+        chatStatus.textContent = '';
+
+        if (data.contact_draft) {
+          openContactCard(data.contact_draft as ContactDraft);
+        }
+      } catch (err) {
+        const fallback = `Der Assistent ist gerade nicht erreichbar. Sie können trotzdem direkt das Anfrage-Formular nutzen oder uns unter ${tel} anrufen.`;
+        chatStatus.textContent = err instanceof Error && err.message ? err.message : fallback;
+        chatStatus.classList.add('status--fehler');
+      } finally {
+        chatSubmit.disabled = false;
+        input.disabled = false;
+        input.focus();
+      }
+    };
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      void sendQuestion(input.value);
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-starter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.starter || '';
+        void sendQuestion(text);
+      });
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-open-contact]')?.addEventListener('click', () => {
+      openContactCard();
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-close-contact]')?.addEventListener('click', () => {
+      contactCard.hidden = true;
+    });
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      contactStatus.textContent = '';
+      contactStatus.classList.remove('status--fehler');
+
+      const fd = new FormData(contactForm);
+      const name = String(fd.get('name') || '').trim();
+      const telefon = String(fd.get('telefon') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const leistung = String(fd.get('leistung') || '').trim();
+      const ort = String(fd.get('ort') || '').trim();
+      const nachricht = String(fd.get('nachricht') || '').trim();
+      const website = String(fd.get('website') || '').trim();
+      const datenschutz_ok = fd.get('datenschutz_ok') === 'on';
+
+      if (name.length < 2) {
+        contactStatus.textContent = 'Bitte geben Sie Ihren Namen an.';
+        contactStatus.classList.add('status--fehler');
+        return;
+      }
+      if (!telefon && !email) {
+        contactStatus.textContent = 'Bitte geben Sie mindestens eine Telefonnummer oder eine E-Mail-Adresse an.';
+        contactStatus.classList.add('status--fehler');
+        return;
+      }
+      if (nachricht.length < 5) {
+        contactStatus.textContent = 'Bitte beschreiben Sie Ihr Vorhaben kurz.';
+        contactStatus.classList.add('status--fehler');
+        return;
+      }
+      if (!datenschutz_ok) {
+        contactStatus.textContent = 'Bitte bestätigen Sie den Hinweis zur Datenverarbeitung.';
+        contactStatus.classList.add('status--fehler');
+        return;
+      }
+
+      contactSubmit.disabled = true;
+      contactStatus.textContent = 'Anfrage wird übermittelt …';
+
+      try {
+        const res = await fetch(`${apiBase}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            telefon,
+            email,
+            leistung,
+            ort,
+            nachricht,
+            datenschutz_ok,
+            website,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(
+            typeof data.detail === 'string'
+              ? data.detail
+              : `Übermittlung fehlgeschlagen. Bitte rufen Sie uns unter ${tel} an.`
+          );
+        }
+        contactStatus.textContent =
+          data.message || 'Vielen Dank. Ihre Anfrage ist eingegangen.';
+        contactForm.reset();
+      } catch (err) {
+        contactStatus.textContent =
+          err instanceof Error && err.message
+            ? err.message
+            : `Übermittlung fehlgeschlagen. Bitte rufen Sie uns direkt unter ${tel} an.`;
+        contactStatus.classList.add('status--fehler');
+      } finally {
+        contactSubmit.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .assistent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .starter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+    margin: calc(var(--space) * 4) 0;
+  }
+
+  .chip {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .chip:hover {
+    border-color: var(--ink);
+  }
+
+  .hinweis {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 44ch;
+    margin: 0;
+  }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: calc(var(--space) * 3);
+  }
+
+  .verlauf {
+    display: grid;
+    gap: calc(var(--space) * 2);
+    max-height: 360px;
+    overflow-y: auto;
+    padding-bottom: calc(var(--space) * 2);
+    margin-bottom: calc(var(--space) * 2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nachricht {
+    padding: calc(var(--space) * 2);
+    border: 1px solid var(--line);
+    background: var(--warm);
+  }
+
+  .nachricht--user {
+    background: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .nachricht p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rolle {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: calc(var(--space) * 0.5);
+  }
+
+  .eingabe {
+    display: grid;
+    gap: calc(var(--space) * 1.5);
+  }
+
+  input[type='text'],
+  input[type='tel'],
+  input[type='email'],
+  select,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px 14px;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--ink);
+  }
+
+  .eingabe-aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space) * 1.5);
+  }
+
+  .eingabe-aktionen .btn {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .eingabe-aktionen .btn--ghost {
+    border: 1.5px solid var(--ink);
+  }
+
+  .eingabe-aktionen button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+
+  .status {
+    min-height: 1.5em;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: calc(var(--space) * 1.5) 0 0;
+  }
+
+  .status--fehler {
+    color: var(--accent-ink);
+  }
+
+  .kontakt-karte {
+    margin-top: calc(var(--space) * 3);
+    padding-top: calc(var(--space) * 3);
+    border-top: 1px solid var(--ink);
+  }
+
+  .kontakt-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: calc(var(--space) * 1.5);
+  }
+
+  .kontakt-kopf .eyebrow {
+    margin-bottom: var(--space);
+  }
+
+  .kontakt-kopf h3 {
+    font-size: 1.5rem;
+  }
+
+  .schliessen {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  .schliessen:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .kontakt-hinweis {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: calc(var(--space) * 2.5);
+  }
+
+  .kontakt-form {
+    display: grid;
+    gap: calc(var(--space) * 2);
+  }
+
+  .feld-reihe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--space) * 2);
+  }
+
+  .feld {
+    display: grid;
+    gap: 6px;
+  }
+
+  .feld label {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .checkbox input {
+    margin-top: 4px;
+    flex: none;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 960px) {
+    .assistent-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .panel {
+      padding: calc(var(--space) * 2);
+    }
+    .feld-reihe {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

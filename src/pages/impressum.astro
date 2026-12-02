@@ -1,0 +1,21 @@
+---
+import Text from '../layouts/Text.astro';
+import { firma } from '../data/site';
+---
+<Text title="Impressum">
+  <p>{firma.name}<br />{firma.strasse}, {firma.ort}<br />Tel. {firma.telefon}<br />Fax {firma.fax}</p>
+  <p>Geschäftsführer: {firma.inhaber}</p>
+  <!-- TODO Kunde: Amtsgericht, Handelsregisternummer und USt-IdNr. fehlen auch auf der alten Seite. -->
+  <p>Amtsgericht: …<br />USt-IdNr. gemäß § 27 a Umsatzsteuergesetz: …</p>
+  <!-- TODO Kunde: alte Seite nennt hier "Schulweg 1", sonst überall "Schulweg 11". Bestätigen. -->
+  <p>Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV:<br />{firma.inhaber}, {firma.strasse}, {firma.ort}</p>
+
+  <h2>Haftung</h2>
+  <p>Alle Rechte vorbehalten. Die dargestellten Informationen sind Eigentum der IPB Bakenhus GmbH. Sie stellen die zum Zeitpunkt der Publikation jeweils neuesten Informationen dar. Eine Haftung oder Garantie für die Aktualität, Richtigkeit und Vollständigkeit der zur Verfügung gestellten Informationen und Daten ist ausgeschlossen. Dies gilt ebenso für alle anderen Webseiten, auf die mittels eines so genannten Hyperlinks verwiesen wird. Für den Inhalt solcher Webseiten ist die IPB Bakenhus GmbH ebenfalls nicht verantwortlich. Die Informationen auf den Webseiten stellen in keinem Fall rechtliche Zusicherungen dar.</p>
+  <p>Die IPB Bakenhus GmbH behält sich das Recht vor, bei Bedarf Änderungen oder Ergänzungen der bereitgestellten Informationen oder Daten durchzuführen. Aus den hier beschriebenen Themenbereichen können keine Rechtsansprüche abgeleitet werden. Angebote sind in allen Teilen ausschließlich unverbindlich.</p>
+  <p>IPB Bakenhus GmbH haftet weder für direkte noch indirekte Schäden, die durch die Nutzung der Informationen oder Daten entstehen, die auf dieser Webseite zu finden sind. Rechte und Pflichten zwischen IPB Bakenhus GmbH und dem einzelnen Nutzer der Webseite oder Dritten bestehen nicht.</p>
+  <p>Die Inhalte dieser Internetseite sind urheberrechtlich geschützt und dürfen weder ganz noch teilweise ohne vorherige schriftliche Genehmigung des Urhebers vervielfältigt und oder veröffentlicht oder in einem Informationssystem gespeichert werden. Sämtliche Informationen oder Daten, ihre Nutzung sowie sämtliche mit dieser Webseite zusammenhängendes Tun, Dulden oder Unterlassen unterliegen ausschließlich deutschem Recht.</p>
+
+  <h2>Bildnachweis</h2>
+  <p>Fotografie: Klaus Sekuly</p>
+</Text>

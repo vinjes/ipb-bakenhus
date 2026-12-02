@@ -1,0 +1,12 @@
+---
+import Text from '../layouts/Text.astro';
+import { firma } from '../data/site';
+---
+<!-- TODO vor dem Livegang: Die alte Erklärung beschreibt WordPress, Cookies und Google Maps.
+     Die neue Seite hat nichts davon (keine Cookies, Schrift selbst gehostet, keine Karte eingebettet).
+     Erklärung passend zu Hosting und Kontaktweg neu erstellen lassen. -->
+<Text title="Datenschutzerklärung">
+  <p>Verantwortlicher im Sinne der Datenschutzgesetze, insbesondere der EU-Datenschutzgrundverordnung (DSGVO), ist:</p>
+  <p>{firma.name}<br />{firma.strasse}, {firma.ort}<br />Tel. {firma.telefon}<br />Fax {firma.fax}<br />Geschäftsführer: {firma.inhaber}</p>
+  <p><strong>Entwurf:</strong> Die vollständige Datenschutzerklärung wird vor dem Livegang an die neue Website angepasst.</p>
+</Text>

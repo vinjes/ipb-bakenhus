@@ -1,0 +1,33 @@
+---
+import { firma } from '../data/site';
+const karte = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${firma.strasse}, ${firma.ort}`)}`;
+---
+<section id="kontakt" class="section" aria-labelledby="kontakt-titel">
+  <div class="wrap kontakt-grid reveal">
+    <div>
+      <p class="eyebrow">Kontakt</p>
+      <h2 id="kontakt-titel" class="h2">Erzählen Sie uns von Ihrem Haus</h2>
+      <p class="lead">Sie haben eine Frage, interessieren sich für eine Leistung oder wünschen eine Beratung? Rufen Sie gern an oder stellen Sie Ihre Frage direkt unten.</p>
+      <div class="aktionen">
+        <a href={firma.telefonHref} class="btn">{firma.telefon}</a>
+        <a href="#assistent" class="btn btn--ghost">Frage &amp; Anfrage starten</a>
+      </div>
+    </div>
+    <dl class="daten">
+      <div><dt>Telefon</dt><dd><a href={firma.telefonHref}>{firma.telefon}</a></dd></div>
+      <div><dt>Fax</dt><dd>{firma.fax}</dd></div>
+      <div><dt>Anschrift</dt><dd>{firma.name}<br />{firma.strasse}<br />{firma.ort}<br /><a href={karte} rel="noopener" target="_blank">Auf der Karte ansehen ↗</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .kontakt-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .lead { margin-bottom: 32px; }
+  .aktionen { display: flex; flex-wrap: wrap; gap: 12px; }
+  .daten { margin: 0; border-top: 1px solid var(--ink); }
+  .daten div { display: grid; grid-template-columns: 120px 1fr; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .daten dt { color: var(--muted); }
+  .daten dd { margin: 0; }
+  @media (max-width: 860px) { .kontakt-grid { grid-template-columns: 1fr; } }
+</style>

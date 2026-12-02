@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Leistungen from '../components/Leistungen.astro';
+import Formel from '../components/Formel.astro';
+import Kontakt from '../components/Kontakt.astro';
+import Assistent from '../components/Assistent.astro';
+import hero from '../assets/images/homebg2-1.png';
+import jens from '../assets/images/DSC_0010.jpg';
+import unterschrift from '../assets/images/unterschrift-1.png';
+import ee from '../assets/images/EE_EnergieeffizienzExperten_Logo_M.jpg';
+---
+<Base>
+  <section class="hero">
+    <Image src={hero} alt="3D-Visualisierung eines Wohnhauses mit Holzfassade am Wasser in der Abenddämmerung" widths={[800, 1280, 1795]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-bild" />
+    <div class="wrap hero-text">
+      <h1 class="reveal">Hauskonzepte<br />zum Wohlfühlen.</h1>
+      <p class="reveal" style="--d:150ms">Vom Entwurf bis zur Planung. Lebendig, funktionell und individuell, alles aus einer Hand.</p>
+      <a href="#kontakt" class="btn reveal" style="--d:300ms">Jetzt anfragen</a>
+    </div>
+  </section>
+
+  <section id="ueber-uns" class="section section--warm" aria-labelledby="ueber-titel">
+    <div class="wrap person">
+      <Image src={jens} alt="Jens Bakenhus sitzt mit einer Tasse Kaffee im Büro" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 45vw" class="person-bild reveal" />
+      <div class="reveal" style="--d:120ms">
+        <p class="eyebrow">Über uns</p>
+        <h2 id="ueber-titel" class="h2">Ein Ansprechpartner für Ihr ganzes Haus</h2>
+        <p class="lead">Bauplanung, Antrag, Statik, Visualisierung, Förderung und Beratung: Bei uns bekommen Sie alles aus einer Hand. Sie sprechen von Anfang bis Ende mit derselben Person.</p>
+        <Image src={unterschrift} alt="Unterschrift Jens Bakenhus" width={220} class="unterschrift" />
+        <p class="name">Jens Bakenhus, Geschäftsführer</p>
+        <ul class="titel" aria-label="Qualifikationen">
+          {['Bauingenieur', 'Beratender Ingenieur', 'Energiesparberater vor Ort', 'Eingetragener Tragwerksplaner'].map((t) => (
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+        <Image src={ee} alt="Energieeffizienz-Experten für Förderprogramme des Bundes" width={240} class="ee" />
+      </div>
+    </div>
+  </section>
+
+  <Leistungen />
+  <div class="section--warm"><Formel /></div>
+  <Kontakt />
+  <Assistent />
+</Base>
+
+<style>
+  .hero { position: relative; min-height: min(88vh, 820px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--ink); }
+  .hero-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Lesbarkeit: dunkle Abdunklung unten (oben liegend, damit der orange Button Kontrast behält),
+     darunter Orange von links wie auf der alten Seite, nur schwächer */
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(20, 22, 24, 0.7) 0%, rgba(20, 22, 24, 0.2) 45%, rgba(20, 22, 24, 0) 75%),
+      linear-gradient(90deg, rgba(230, 96, 16, 0.6) 0%, rgba(230, 96, 16, 0.25) 40%, rgba(230, 96, 16, 0) 70%);
+  }
+  .hero-text { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(40px, 7vw, 88px); }
+  .hero h1 { font-size: clamp(3rem, 9.5vw, 8.5rem); margin-bottom: 24px; }
+  .hero p { font-size: clamp(1.15rem, 1.8vw, 1.45rem); max-width: 38ch; margin-bottom: 32px; color: rgba(255, 255, 255, 0.92); }
+
+  .person { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .person-bild { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% center; }
+  .person .lead { margin: 24px 0 32px; }
+  .unterschrift { width: 180px; margin-bottom: 4px; }
+  .name { font-weight: 500; margin-bottom: 12px; }
+  .titel { list-style: none; padding: 0; margin: 0 0 32px; max-width: 440px; border-top: 1px solid var(--ink); }
+  .titel li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .titel svg { flex: none; color: var(--muted); }
+  .ee { width: 200px; mix-blend-mode: multiply; }
+  @media (max-width: 860px) {
+    .person { grid-template-columns: 1fr; }
+    .person-bild { aspect-ratio: 3 / 2; }
+  }
+</style>

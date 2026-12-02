@@ -1,0 +1,19 @@
+---
+import Base from './Base.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<Base title={title}>
+  <section class="section">
+    <div class="wrap text">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .text { max-width: calc(70ch + 2 * var(--gutter)); }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 40px; }
+  .text :global(h2) { font-size: 1.5rem; margin: 40px 0 12px; }
+</style>

@@ -1,0 +1,158 @@
+---
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import logo from '../assets/images/Logo_navi-1.png';
+import hero from '../assets/images/homebg2-1.png';
+import { firma, leistungen } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'IPB Bakenhus GmbH in Dötlingen/Neerstedt: Entwurf, 3D-Visualisierung, Bauplanung, Statik, Bauantrag und Energieberatung für Ihr Haus. Alles aus einer Hand.',
+} = Astro.props;
+const fullTitle = title ? `${title} | IPB Bakenhus` : 'IPB Bakenhus | Hauskonzepte zum Wohlfühlen';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+
+// Firmendaten für Google (nur Startseite); nur Angaben, die auf der Seite stehen
+const jsonLd = Astro.url.pathname === '/' && {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: firma.name,
+  url: Astro.site?.href,
+  image: ogUrl.href,
+  logo: new URL(logo.src, Astro.site).href,
+  telephone: '+49 4432 9889140',
+  faxNumber: '+49 4432 9889141',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: firma.strasse,
+    postalCode: '27801',
+    addressLocality: 'Dötlingen',
+    addressCountry: 'DE',
+  },
+  employee: { '@type': 'Person', name: firma.inhaber, jobTitle: 'Geschäftsführer' },
+  knowsAbout: leistungen.map((l) => l.titel),
+};
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="IPB Bakenhus" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="logo" aria-label="IPB Bakenhus, zur Startseite">
+          <Image src={logo} alt="" width={120} loading="eager" />
+        </a>
+        <nav aria-label="Hauptnavigation">
+          <a href="/#leistungen">Leistungen</a>
+          <a href="/#ueber-uns">Über uns</a>
+          <a href="/#kontakt">Kontakt</a>
+          <a href={firma.telefonHref} class="tel">{firma.telefon}</a>
+          <a href="/#kontakt" class="btn">Jetzt anfragen</a>
+          <details class="menu">
+            <summary>Menü</summary>
+            <div class="menu-panel">
+              <a href="/#leistungen">Leistungen</a>
+              <a href="/#ueber-uns">Über uns</a>
+              <a href="/#kontakt">Kontakt</a>
+              <a href={firma.telefonHref}>{firma.telefon}</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+      <div class="progress" aria-hidden="true">
+        <span class="progress-bar"></span>
+        <span class="progress-formel">q · ℓ² / 8</span>
+      </div>
+    </header>
+    <main id="inhalt">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-name">{firma.name}</p>
+          <p>{firma.strasse}<br />{firma.ort}</p>
+        </div>
+        <div>
+          <p>Tel. <a href={firma.telefonHref}>{firma.telefon}</a><br />Fax {firma.fax}</p>
+        </div>
+        <nav aria-label="Rechtliches" class="footer-legal">
+          <a href="/impressum/">Impressum</a>
+          <a href="/datenschutzerklaerung/">Datenschutz</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      // Handy-Menü nach Klick auf einen Anker schließen
+      document.querySelectorAll('.menu-panel a').forEach((a) =>
+        a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+
+      // Einblenden beim Scrollen (wie vinje.de)
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        }
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Scroll-Fortschritt als CSS-Variablen: --p auf <html> (ganze Seite), --sp je [data-scene].
+      // Szene mit [data-sticky]-Kind: 0..1 während das Kind klebt; sonst: wie weit die Szene oben hinausgescrollt ist.
+      const root = document.documentElement;
+      const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
+      const clamp = (v: number) => Math.min(1, Math.max(0, v));
+      let ticking = false;
+      function update() {
+        ticking = false;
+        const max = root.scrollHeight - innerHeight;
+        root.style.setProperty('--p', String(max > 0 ? clamp(scrollY / max) : 0));
+        for (const el of scenes) {
+          const st = el.querySelector<HTMLElement>('[data-sticky]');
+          let sp;
+          if (st?.parentElement) {
+            // Bezug ist der Container, in dem das Kind klebt
+            const box = st.parentElement;
+            const top = parseFloat(getComputedStyle(st).top) || 0;
+            const range = box.offsetHeight - st.offsetHeight;
+            sp = range > 0 ? clamp((top - box.getBoundingClientRect().top) / range) : 1;
+          } else {
+            const r = el.getBoundingClientRect();
+            sp = clamp(-r.top / r.height);
+          }
+          el.style.setProperty('--sp', sp.toFixed(3));
+        }
+      }
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      update();
+    </script>
+  </body>
+</html>
